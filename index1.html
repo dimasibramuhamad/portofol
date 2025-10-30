@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - M. Dimas Brahinnovik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header yang ditingkatkan dengan foto */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 40px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            margin-left: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .header-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #3498db, #2c3e50);
+            color: white;
+            font-size: 4rem;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        header h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        header h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--light-color);
+            margin-bottom: 20px;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-decoration {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            top: -150px;
+            right: -100px;
+            z-index: 1;
+        }
+
+        .header-decoration::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: var(--secondary-color);
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Bagian konten */
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .content-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-section h2 i {
+            color: var(--secondary-color);
+        }
+
+        /* Tentang Saya */
+        .about p {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        /* Kontak */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .contact-item i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            width: 30px;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .skills-category {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .skills-list {
+            list-style-type: none;
+        }
+
+        .skills-list li {
+            background-color: var(--light-color);
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .skills-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .skills-list li i {
+            color: var(--secondary-color);
+        }
+
+        /* Pendidikan & Pengalaman */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--secondary-color);
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .timeline-description {
+            color: #666;
+        }
+
+        /* Tombol navigasi */
+        .nav-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-button:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Halaman kedua */
+        .page-two {
+            display: none;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px;
+        }
+
+        .project-content {
+            padding: 20px;
+        }
+
+        .project-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background-color: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-color);
+        }
+
+        /* Responsif */
+        @media (max-width: 992px) {
+            .header-image {
+                width: 180px;
+                height: 180px;
+                margin-left: 30px;
+            }
+            
+            header h1 {
+                font-size: 2.4rem;
+            }
+            
+            header h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .header-image {
+                width: 160px;
+                height: 160px;
+                margin: 0 0 25px 0;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            header h2 {
+                font-size: 1.4rem;
+            }
+            
+            header h3 {
+                font-size: 1.1rem;
+            }
+            
+            .header-badges {
+                justify-content: center;
+            }
+            
+            .skills-container {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links, .social-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-decoration {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-image {
+                width: 140px;
+                height: 140px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .badge {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+
+        /* Upload foto styling */
+        .photo-upload-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #dee2e6;
+        }
+
+        .photo-upload-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .photo-upload-btn:hover {
+            background: var(--primary-color);
+        }
+
+        #photo-upload {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Pertama -->
+    <div id="page-one" class="page">
+        <!-- Header dengan foto -->
+        <header>
+            <div class="header-decoration"></div>
+            <div class="container header-content">
+                <div class="header-text">
+                    <h1>M. DIMAS IBRAHIMOVIC</h1>
+                    <h3>Desain Grafis / Content Creator</h3>
+                    <div class="header-badges">
+                        <div class="badge">
+                            <i class="fas fa-graduation-cap"></i> SMKN 8 Malang
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-laptop-code"></i> RPL
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-map-marker-alt"></i> Malang
+                        </div>
+                    </div>
+                </div>
+                <div class="header-image">
+                    <!-- Ganti src dengan URL foto Anda -->
+                    <img src="Ibra.jpg" alt="Foto M. Dimas Brahinnovik" id="profile-photo">
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <div class="nav-container">
+            <div class="container">
+                <nav>
+                    <div class="logo">
+                        <i class="fas fa-user-circle"></i> Portfolio
+                    </div>
+                    <div class="nav-links">
+                        <a href="#page-one">Home</a>
+                        <a href="#about">Tentang</a>
+                        <a href="#skills">Keterampilan</a>
+                        <a href="#experience">Pengalaman</a>
+                        <a href="#projects">Proyek</a>
+                        <a href="#contact">Kontak</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="container">
+            <section id="about" class="content-section about">
+                <h2><i class="fas fa-user"></i> Tentang Saya</h2>
+                <p>Saya adalah seorang pelajar SMKN 8 Malang. Meskipun saya kurang tertarik pada coding, saya memiliki ketertarikan besar pada bidang desain grafis dan komunikasi visual. Saya senang bekerja dalam tim, berkomunikasi dengan orang lain, dan menciptakan hasil kerja yang menarik.</p>
+            </section>
+
+            <section id="contact" class="content-section contact">
+                <h2><i class="fas fa-address-book"></i> Contact</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i> 0857-0664-5696
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i> dimasibramuhamad@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i> Jl. Terusan Kayan No. A138
+                    </div>
+                </div>
+            </section>
+
+            <div class="skills-container">
+                <section id="skills" class="content-section skills-category">
+                    <h2><i class="fas fa-people-arrows"></i> Soft Skills</h2>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-comments"></i> Komunikasi</li>
+                        <li><i class="fas fa-users"></i> Kerja Sama Tim</li>
+                        <li><i class="fas fa-brain"></i> Kecerdasan Emosional</li>
+                    </ul>
+                </section>
+
+                <section class="content-section skills-category">
+                    <h2><i class="fas fa-tools"></i> Hard Skills</h2>
+                    <ul class="skills-list">
+                        <li><i class="fas fa-palette"></i> Desain Grafis (Canva)</li>
+                        <li><i class="fas fa-file-alt"></i> Penggunaan Microsoft Office</li>
+                        <li><i class="fas fa-code"></i> Dasar-dasar pemograman</li>
+                        <li><i class="fas fa-video"></i> Content Creator</li>
+                        <li><i class="fas fa-film"></i> Editing Video</li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="content-section education">
+                <h2><i class="fas fa-graduation-cap"></i> Pendidikan</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">(2024 - Sekarang)</div>
+                        <div class="timeline-title">SMKN 8 MALANG</div>
+                        <div class="timeline-description">Jurusan Rekayasa Perangkat Lunak</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="content-section experience">
+                <h2><i class="fas fa-briefcase"></i> Pengalaman</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-title">PENGELOLAAN MEDIA SOSIAL</div>
+                        <div class="timeline-description">Mengembangkan ide video tugas sekolah, seperti video profil, dokumentasi kegiatan, dan presentasi proyek.</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">DESAINER</div>
+                        <div class="timeline-description">Membuat desain untuk presentasi kelompok dengan mengatur tata letak, warna, dan ilustrasi agar tampilan lebih menarik.</div>
+                    </div>
+                </div>
+            </section>
+
+            <div style="text-align: center;">
+                <button id="next-page-btn" class="nav-button">
+                    Lihat Proyek Saya <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Kedua -->
+    <div id="page-two" class="page">
+        <header>
+            <div class="header-decoration"></div>
+            <div class="container header-content">
+                <div class="header-text">
+                    <h1>Rekayasa Perangkat Lunak</h1>
+                    <h2>Portofolio Proyek</h2>
+                    <h3>Kumpulan karya dan project yang telah diselesaikan</h3>
+                </div>
+                <div class="header-image">
+                    <!-- Foto yang sama seperti di halaman pertama -->
+                    <img src="logo rpl.png" alt="Foto M. Dimas Brahinnovik" id="profile-photo-2">
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-container">
+            <div class="container">
+                <nav>
+                    <div class="logo">
+                        <i class="fas fa-project-diagram"></i> My Projects
+                    </div>
+                    <div class="nav-links">
+                        <a href="#" id="back-to-home">Kembali ke Home</a>
+                        <a href="#projects">Semua Proyek</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <div class="container">
+            <section id="projects" class="content-section">
+                <h2><i class="fas fa-project-diagram"></i> Proyek-Proyek Saya</h2>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>TODo List App School Task</h3>
+                        </div>
+                        <div class="project-content">
+                            <p>Aplikasi untuk mengelola tugas sekolah dengan fitur:</p>
+                            <ul>
+                                <li>Nominal and Non-biegans</li>
+                                <li>Nominal and Targeting Non-biegans</li>
+                                <li><strong>confidence</strong></li>
+                                <li><strong>false</strong></li>
+                                <li><strong>known</strong></li>
+                                <li><strong>known</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>Sistem Antrian Puskesmas</h3>
+                        </div>
+                        <div class="project-content">
+                            <p>Membuat sistem antrian puskesmas dengan fitur:</p>
+                            <ul>
+                                <li>Mendaftarkan pasien</li>
+                                <li>Cek kursi</li>
+                                <li>Panggil pasien</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">Bootstrap</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>Slicing Website Toko Online</h3>
+                        </div>
+                        <div class="project-content">
+                            <p>Melakukan slicing dari desain Figma menjadi code menggunakan:</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>To Do List App School</h3>
+                        </div>
+                        <div class="project-content">
+                            <p>Membuat website pengingat tugas/jadwal menggunakan:</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">Bootstrap</span>
+                                <span class="tech-tag">JSDOM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>Database</h3>
+                        </div>
+                        <div class="project-content">
+                            <p>Membuat database, memasukkan data, dan mengatur database menggunakan:</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Mongosh</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2><i class="fas fa-plus-circle"></i> Dan Lain Lain</h2>
+                <p>Masih banyak proyek yang sudah saya buat. Untuk lebih jelasnya bisa langsung hubungi saya. Walau tidak ada proyek tentang marketing atau konten creator, tetapi saya benar-benar tertarik di dalam bidang tersebut.</p>
+                <p style="font-weight: bold; margin-top: 15px; text-align: center; font-size: 1.2rem;">
+                    <i class="fas fa-rocket"></i> SAYA AKAN TERUS BELAJAR SEHINGGA DAPAT BERKEMBANG LEBIH JAUH
+                </p>
+            </section>
+
+            <div style="text-align: center;">
+                <button id="prev-page-btn" class="nav-button">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Halaman Utama
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 M. Dimas Brahinnovik - Portfolio</p>
+                <div class="footer-links">
+                    <a href="#">Home</a>
+                    <a href="#">Tentang</a>
+                    <a href="#">Kontak</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk navigasi antar halaman
+        document.getElementById('next-page-btn').addEventListener('click', function() {
+            document.getElementById('page-one').style.display = 'none';
+            document.getElementById('page-two').style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        document.getElementById('prev-page-btn').addEventListener('click', function() {
+            document.getElementById('page-two').style.display = 'none';
+            document.getElementById('page-one').style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        document.getElementById('back-to-home').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('page-two').style.display = 'none';
+            document.getElementById('page-one').style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+
+        // Pastikan hanya halaman pertama yang ditampilkan saat pertama kali dimuat
+        document.getElementById('page-two').style.display = 'none';
+
+        // Mobile menu functionality
+        document.querySelectorAll('.mobile-menu-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const navContainer = this.closest('.nav-container');
+                const navLinks = navContainer.querySelector('.nav-links');
+                const socialLinks = navContainer.querySelector('.social-links');
+                
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                    socialLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    socialLinks.style.display = 'flex';
+                    
+                    if (window.innerWidth <= 768) {
+                        navLinks.style.flexDirection = 'column';
+                        socialLinks.style.marginTop = '15px';
+                    }
+                }
+            });
+        });
+
+        // Fungsi untuk upload foto
+        document.getElementById('photo-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Update foto di halaman pertama
+                    document.getElementById('profile-photo').src = e.target.result;
+                    // Update foto di halaman kedua
+                    document.getElementById('profile-photo-2').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
